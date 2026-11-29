@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bol-Khata: Voice Bookkeeping for Kirana Shops</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>बोल-खाता</h1>
+    <p>Bol-Khata: voice bookkeeping for kirana shops</p>
+  </div>
+  <p class="voice-status" id="voiceStatus">Checking voice support...</p>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="card" id="homeSection">
+    <h2>बोलो, बिक्री दर्ज करो</h2>
+    <p class="sub">Speak a sale, the app writes the books. No typing, no English.</p>
+
+    <button class="mic-btn" id="micBtn" type="button" aria-label="Start voice input">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+        <path d="M5 10a7 7 0 0 0 14 0"></path>
+        <line x1="12" y1="17" x2="12" y2="22"></line>
+      </svg>
+      <span id="micLabel">बोलो</span>
+    </button>
+    <p class="hint" id="micHint">Tap the mic and say a sale, for example: "Ramesh ko do kilo aata udhaar, assi rupaye"</p>
+
+    <div class="type-fallback">
+      <label for="typeInput">Or type what you would say:</label>
+      <div class="type-row">
+        <input id="typeInput" type="text" placeholder="Ramesh ko do kilo aata udhaar, assi rupaye" autocomplete="off">
+        <button id="typeGoBtn" type="button">Parse</button>
+      </div>
+    </div>
+
+    <!-- Draft card, shown after a sale is heard -->
+    <div class="draft hidden" id="draftCard">
+      <h3>Draft entry: suno, phir confirm karo</h3>
+      <p class="readback" id="readbackText"></p>
+      <div class="draft-fields">
+        <label>Customer <input id="dName" type="text"></label>
+        <label>Item
+          <select id="dItem"></select>
+        </label>
+        <label>Quantity <input id="dQty" type="number" min="0" step="0.5"></label>
+        <label>Unit
+          <select id="dUnit">
+            <option value="kilo">kilo</option>
+            <option value="litre">litre</option>
+            <option value="packet">packet</option>
+            <option value="piece">piece</option>
+            <option value="dozen">dozen</option>
+          </select>
+        </label>
+        <label>Amount (Rs) <input id="dAmount" type="number" min="0" step="1"></label>
+        <label>Type
+          <select id="dType">
+            <option value="credit">udhaar (credit)</option>
+            <option value="cash">nagad (cash)</option>
+          </select>
+        </label>
+      </div>
+      <p class="new-balance" id="newBalanceText"></p>
+      <div class="draft-actions">
+        <button class="btn primary" id="confirmBtn" type="button">Haan, save karo</button>
+        <button class="btn" id="voiceConfirmBtn" type="button">Bolo: haan ya galat hai</button>
+        <button class="btn" id="readAgainBtn" type="button">Dobara sunao</button>
+        <button class="btn danger-ghost" id="discardBtn" type="button">Discard</button>
+      </div>
+      <p class="hint">Say "haan" to confirm, or "galat hai" to correct the draft.</p>
+    </div>
+
+    <!-- Spoken answer area -->
+    <div class="answer hidden" id="answerBox">
+      <p id="answerText"></p>
+    </div>
+
+    <div class="today-row">
+      <div class="stat">
+        <span class="stat-label">Aaj ka total</span>
+        <span class="stat-value" id="todayTotal">Rs 0</span>
+        <span class="stat-sub" id="todaySplit">Cash Rs 0 | Udhaar Rs 0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Aaj ki entries</span>
+        <span class="stat-value" id="todayCount">0</span>
+        <span class="stat-sub" id="todayCreditCount">0 udhaar</span>
+      </div>
+    </div>
+
+    <h3 class="section-title">Aakhri 3 entries</h3>
+    <ul class="entry-list" id="lastEntries"></ul>
+
+    <h3 class="section-title">Sawaal poocho</h3>
+    <div class="query-buttons">
+      <button class="btn" id="qTotalBtn" type="button">Aaj ka total kitna hua?</button>
+      <button class="btn" id="qTopBtn" type="button">Aaj kya bikra?</button>
+      <button class="btn" id="qSummaryBtn" type="button">Din band karo: closing summary</button>
+    </div>
+    <p class="hint">You can also tap the mic and ask these questions by voice.</p>
+  </section>
+
+  <!-- LEDGER -->
+  <section class="card" id="ledgerSection">
+    <h2>Ledger: aaj ki entries</h2>
+    <ul class="entry-list" id="ledgerList"></ul>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section class="card" id="customerSection">
+    <h2>Customers: udhaar hisaab</h2>
+    <div id="customerList"></div>
+  </section>
+
+  <!-- STOCK -->
+  <section class="card" id="stockSection">
+    <h2>Stock</h2>
+    <ul class="stock-list" id="stockList"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Bol-Khata prototype. Demo data is stored only in your browser (localStorage). No accounts, no keys, no server.</p>
+  <button class="btn small" id="resetBtn" type="button">Reset demo data</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
